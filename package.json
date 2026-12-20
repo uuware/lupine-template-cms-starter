@@ -1,0 +1,42 @@
+{
+  "name": "lupine-template-cms-starter",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "apps/*/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "lupine-build --env=.env.development --dev=1 --cmd=start-dev",
+    "build": "lupine-build --env=.env.production --dev=0 --obfuscate=0",
+    "start-dev": "node dist/server_root/server/server-loader.js --env=.env.development",
+    "start-production": "node dist/server_root/server/server-loader.js --env=.env.production",
+    "native": "lupine-native",
+    "bump": "lupine-native bump --app=lupine-template-cms-starter",
+    "icons": "lupine-native icons --app=lupine-template-cms-starter",
+    "build-android": "lupine-native android --release --app=lupine-template-cms-starter",
+    "run-android": "lupine-native android --install --run --app=lupine-template-cms-starter",
+    "run-ios": "lupine-native ios --install --run --app=lupine-template-cms-starter",
+    "run-mac": "lupine-native macos --run --app=lupine-template-cms-starter",
+    "run-exe": "lupine-native windows --run --app=lupine-template-cms-starter",
+    "release": "lupine-build --env=.env.production --dev=0 --obfuscate=0 --release=dist/release/lupine-template-cms-starter",
+    "format": "prettier --write \"**/*.{js,json,css,scss,md,html,yaml,ts,jsx,tsx}\"",
+    "update-docs": "lupine-cms export --out=docs --base=/lupine-template-cms-starter --url=https://uuware.github.io"
+  },
+  "dependencies": {
+    "lupine.api": "^1.3.6",
+    "lupine.core": "^1.1.5",
+    "lupine.web": "^1.3.5",
+    "lupine.web.components": "^1.3.3",
+    "lupine.native.core": "^1.1.8",
+    "lupine.native.components": "^1.1.6",
+    "lupine.cms": "^1.0.1",
+    "better-sqlite3": "^11.9.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "@types/node": "^22.10.5",
+    "prettier": "^2.7.1"
+  }
+}
